@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{135D66}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Research note \quad 19 December 2026}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par{\bfseries\color{ink}#1}\par}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+{\LARGE\bfseries Nested optimal cutoffs for the last success\\[4pt] with a random number of observations\par}
+\textit{A proof for the log-series record problem and its negative binomial extension}
+
+\sub{The decision problem}
+Given $N$, take the ordered arrival times of $N$ independent uniform points on $[0,1]$. Independently mark trial $i$ a success with probability $\theta/(\theta+i-1)$, independently across trials. We see all trials, their times and marks. We win by stopping exactly on the last success. For $\theta=1$ the marks have the law of record indicators in a random permutation, so winning means selecting the best candidate.
+
+Fix $\theta>0$, $0\le\nu<\theta$ and $0<q<1$. For $\nu>0$ use
+$\PP(N=n)=(1-q)^\nu(\nu)_n q^n/n!$ for $n\ge0$, where $(b)_n$ is the rising factorial. For $\nu=0$ use $\PP(N=n)=q^n/(n|\log(1-q)|)$ for $n\ge1$. A path with no success cannot win.
+
+After $k\ge1$ observations at time $t$, put
+\[
+ x=q(1-t),\qquad u=-\log(1-x),\qquad x_*=1-e^{-1/\theta}.
+\]
+Let $S_k(u)$ be the probability of no further success and $V_k(u)$ the optimal win probability if only future observations are eligible. At a success the two actions have these values. The transformed state laws extend to all $u\ge0$ by varying $q$.
+
+\sub{Theorem}
+For every $k\ge1$ there is exactly one indifference point $x=\gamma_k$.
+At a success it is strictly optimal to stop for $x<\gamma_k$ and to continue for $x>\gamma_k$. Moreover,
+\[
+ \boxed{\quad 1>\gamma_1>\gamma_2>\cdots\downarrow x_*,
+ \qquad \gamma_k=x_*+\frac{e^{-1/\theta}(\theta-\nu)x_*}{k}+O(k^{-2}).\quad}
+\]
+Thus accepting the first success at or after $(1-\gamma_k/q)_+$ is optimal, using the current index $k$. Clipping can create ties between calendar thresholds.
+
+\sub{Scope and method}
+For $(\theta,\nu)=(1,0)$ this addresses the numerical question in [1, Section 6.3]. Table 1 there decreases in $x$ even though nearby prose says the points increase. Calendar time reverses the order. The proof compares $V_k/S_k$ across observation levels. A moment identity supplies strict ordering, and a finite approximation transfers it to the infinite system. The last page checks a printed numerical estimate independently. This is a research draft, with no claim of priority.
+\newpage
+\head{1 \quad The normalized Bellman equation}
+Bayes' rule gives the number $J$ of remaining trials the law
+\[
+ \PP(J=j\mid k,t)=(1-x)^{k+\nu}\frac{(k+\nu)_j}{j!}x^j,\quad j\ge0.
+\]
+Indeed the prior weight at $k+j$ is multiplied by $\binom{k+j}{k}t^k(1-t)^j$. In the log-series case the factor $1/(k+j)$ leaves $(k)_j/j!$ up to constants. Observed times given the count and previous marks add no information about $J$. The same likelihood up to constants holds at the $k$th arrival by using its density. The remaining times are uniform on the remaining interval. The chance of no arrival as the clock falls from $u$ to $s$ is therefore $e^{-(k+\nu)(u-s)}$, by the generating function of $J$.
+
+Write $p=\theta/(k+\theta)$ and $\lambda=k+\nu$. Conditioning on the next arrival gives
+\begin{align*}
+ S_k'&=\lambda[(1-p)S_{k+1}-S_k],& S_k(0)&=1,\\
+ V_k'&=\lambda[(1-p)V_{k+1}+p\max(S_{k+1},V_{k+1})-V_k],& V_k(0)&=0.
+\end{align*}
+Indeed each value integrates its next-state payoff against $\lambda e^{-\lambda(u-s)}\dd s$ on $[0,u]$, with the no-arrival term $e^{-\lambda u}$ only for $S$. Restricting selection to the next $m$ trials changes the continuation value by at most $\PP(J>m)$, uniformly vanishing on compact clock intervals for fixed $k$. This gives continuity from finite recursions and justifies differentiation. Iterating the maximizing rule leaves a residual bounded by the same tail, proving attainment.
+
+Since $S_k\ge e^{-\lambda u}>0$, put $R_k=V_k/S_k$ and
+$b_k=(k+\nu)S_{k+1}/[(k+\theta)S_k]$. Cancellation gives
+\begin{equation}
+ R_k'=b_k\{k(R_{k+1}-R_k)+\theta\max(1,R_{k+1})\},\qquad R_k(0)=0. \tag{1}
+\end{equation}
+\sub{Why the coefficient is ordered}
+Put $d=\theta-\nu>0$. Given $J=j$, the chance of no success is $(k)_j/(k+\theta)_j$. For $B\sim\mathrm{Beta}(k+\nu,d)$, the binomial series thus gives
+\[
+ S_k=(1-x)^{k+\nu}\E(1-xB)^{-k}
+     =(1-x)^\theta\E(1-x+xY)^{-\theta},
+\]
+where $Y$ has the same beta law in the second expectation. The change of integration variable is $y=(1-x)B/(1-xB)$, with inverse $B=y/(1-x+xy)$ and Jacobian $(1-x)/(1-x+xy)^2$.
+\newpage
+\head{2 \quad Ordering infinitely many decisions}
+Let $\mu_k$ be the law of $Y$ tilted by $(1-x+xY)^{-\theta}$ and normalized. The beta normalizing constants cancel to give
+\[
+ b_k=\E_{\mu_k}Y,\qquad
+ \mu_{k+1}(\dd y)=\frac{y}{b_k}\mu_k(\dd y),\qquad
+ b_{k+1}-b_k=\frac{\operatorname{Var}_{\mu_k}Y}{b_k}>0.
+\]
+In particular $0<b_k<1$. For $0\le u\le U$,
+$1-b_k\le e^{\theta U}d/(k+\theta)$ by bounding the tilt between $1$ and $e^{\theta U}$.
+
+\sub{A finite system with an ordered boundary}
+Fix $K$. Solve (1) through level $K$ with $r_{K+1}=r_K$, writing $r_j$ for these approximate ratios. This finite system has a unique global solution by Lipschitz continuity in its values. Write $F(z)=\max(1,z)$ and $w_j=r_{j+1}-r_j$, so $w_K=0$. For $j<K$,
+\begin{align*}
+ w_j'+jb_jw_j={}&(j+1)b_{j+1}w_{j+1}\\
+ &+\theta b_{j+1}[F(r_{j+2})-F(r_{j+1})]
+ +\theta(b_{j+1}-b_j)F(r_{j+1}).
+\end{align*}
+Whenever $w_{j+1}\ge0$ the right side is strictly positive. Integrating from zero and descending in $j$ proves $w_j>0$ for $u>0$. Equation (1) now gives $r_j'>0$. Define
+\[
+ H(u)=\begin{cases}\theta u&u\le 1/\theta,\\
+ e^{\theta u-1}&u\ge 1/\theta.\end{cases}
+\]
+As $H'=\theta F(H)$ and $r_K'=\theta b_K F(r_K)$, we have $0\le r_j\le r_K\le H$.
+
+\sub{Removing the boundary}
+Below $K$, $S_j r_j$ satisfies the original continuation recursion exactly. Its discrepancy from $V_K$ at level $K$ is at most $1+H(U)$ for $u\le U$. The next-state payoff is 1-Lipschitz in the continuation value. Iterating the integral recursion therefore gives
+\[
+ |S_k r_k-V_k|\le(1+H(U))\PP(J\ge K-k\mid k,t).
+\]
+This tends to zero for each fixed $k,u$. Hence $0\le R_k\le R_{k+1}\le H$. Applying the displayed difference equation once more to the true ratios makes the ordering strict for $u>0$. In particular $R_k'\ge\theta b_k>0$.
+\newpage
+\head{3 \quad The crossing and its asymptotic location}
+For fixed $k$, $J\to\infty$ in probability as $u\to\infty$, and $(k)_j/(k+\theta)_j\to0$ by divergence of the harmonic series. Thus $S_k\to0$. Meanwhile the success intensity per unit of elapsed transformed time at level $j\ge1$ is
+\[
+ c_j=\theta(j+\nu)/(j+\theta)\in[c_1,\theta].
+\]
+For $u\ge1$, wait until one unit remains, then accept the next success. The probability of a success in that unit is at least $1-e^{-c_1}$, and after the first the conditional chance of no more is at least $e^{-\theta}$. These survival bounds follow by integrating the conditional hazard given no success yet, a mixture of the $c_j$. Hence $V_k$ stays bounded away from zero.
+
+Consequently $R_k$ rises from zero to infinity and crosses 1 exactly once at $u_k$. Strict ordering gives $u_{k+1}<u_k$, and $R_k<H$ for $u>0$ gives $u_k>u_*=1/\theta$. Since $R_k(u)\ge\theta\int_0^u b_k(s)\dd s$, the uniform estimate on page 3 gives $u_k=u_*+O(1/k)$ by taking any fixed $U>u_*$. This proves the boundary claims for $\gamma_k=1-e^{-u_k}$.
+
+\sub{Quantifying the value of future decisions}
+Let $M_k=\PP(\text{exactly one future success})/S_k$. This is the ratio for accepting the next success. Its recursion replaces $F$ in (1) by 1. Hence $E_k=R_k-M_k\ge0$ satisfies
+\[
+ E_k'=kb_k(E_{k+1}-E_k)+\theta b_k(R_{k+1}-1)_+.
+\]
+The common upper solution $G(u)=\int_0^u\theta(H(s)-1)_+\dd s$ gives
+\[
+ 0\le E_k\le G=H-\theta u. \tag{2}
+\]
+Indeed, for $Z_k=E_k-G$ we have $Z_k'+kb_k Z_k\le kb_k Z_{k+1}$ with zero initial values. Iterating the integrating factor bound up to level $K$ bounds $Z_k$ above by $H(U)$ times the chance of reaching $K$ by time $U$ with rates $jb_j(s)\le j$ running toward zero. This vanishes since the faster pure birth chain of rates $j$ started at $k$ has expected size at most $ke^U$ when stopped at $K$, by Gronwall's inequality. Thus the tail probability is at most $ke^U/K$.
+
+In particular, $E_k(u_k)=O(k^{-2})$ since $G$ vanishes to second order from the right at $u_*$. This permits the first-order calculation on the next page.
+\newpage
+\head{4 \quad Expansion and a numerical cross-check}
+Conditional on $J=j$, the probability of exactly one success divided by the probability of none is $\theta\sum_{i=0}^{j-1}(k+i)^{-1}$. To average this identity, replace the exponent $-k$ in $\E(1-xB)^{-k}$ on page 2 by $-a$, keeping the beta law fixed. Differentiating $(a)_j$ at $a=k$ inserts precisely the harmonic sum. Termwise differentiation holds by local uniform convergence for $x<1$. Taking the logarithmic derivative and making the same substitution yields
+\[
+ M_k=\theta\big[u+\E_{\mu_k}\log(1-xW)\big],\qquad W=1-Y.
+\]
+Under the untilted law $\E W=d/(k+\theta)$ and $\E W^2=d(d+1)/[(k+\theta)(k+\theta+1)]$. Uniformly on compact clock intervals the tilt is $1+O(W)$ and $\log(1-xW)=-xW+O(W^2)$. Consequently
+\[
+ M_k=\theta u-\theta xd/k+O(k^{-2}).
+\]
+At $u_k$, (2) gives $1=M_k(u_k)+O(k^{-2})$. Thus $u_k=u_*+dx_*/k+O(k^{-2})$. Taylor expansion of $1-e^{-u_k}$ gives the theorem.
+
+\sub{An exact inequality for the tenth cutoff}
+For $\theta=1,\nu=0,k=10$ take $x=327/500$. Here $u>1$ and $W$ before tilting has moments $1/11$ and $1/66$ of orders one and two. By (2),
+\[
+ R_{10}\le\frac{1}{e(1-x)}-
+ \frac{\E[-\log(1-xW)/(1-xW)]}{\E[1/(1-xW)]}
+\!\le\!\frac{1}{2.718(1-x)}-
+ \frac{x/11+3x^2/(2\cdot66)}{1+x/11+x^2/[66(1-x)]}\!<\!0.9992.
+\]
+The numerator bound retains two positive terms of the series. The denominator uses $1/(1-z)=1+z+z^2/(1-z)$ with $z\le x$. The last comparison is rational, using $e>2.718$. Thus $\gamma_{10}>0.654$, excluding the simulated $0.653911$ in [1, Table 1]. This check requires no numerical ODE solver.
+
+\sub{References}
+\small
+[1] A. Gnedin and Z. Derbazi (2022). \href{https://doi.org/10.3390/math10010158}{Trapping the Ultimate Success}. \textit{Mathematics} 10(1), 158. See Section 6.3 and Table 1. Also \href{https://arxiv.org/abs/2108.05181}{arXiv:2108.05181}, Section 5.4.
+
+[2] A. Gnedin and Z. Derbazi (2025). \href{https://doi.org/10.1007/s00186-024-00880-1}{The last-success stopping problem with random observation times}. \textit{Mathematical Methods of Operations Research} 101, 1--27. See Proposition 3 for the arrival process and posterior.
+\end{document}
