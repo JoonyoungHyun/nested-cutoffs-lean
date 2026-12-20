@@ -1,0 +1,7 @@
+AI Assistance and Transparency
+
+This research was developed with substantial assistance from OpenAI’s ChatGPT and Codex. AI systems contributed to mathematical exploration, proof development, Lean 4 formalization, computational verification, and preparation of research materials.
+
+The formal proofs were checked using Lean 4.19.0 and Mathlib. Machine verification establishes the formalized statements subject to their stated assumptions and verification dependencies. It does not independently establish novelty or equivalence to every informal interpretation of the problems.
+
+The author assumes responsibility for the published material.
