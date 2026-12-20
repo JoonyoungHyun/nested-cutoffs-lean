@@ -1,0 +1,33 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking NestedCutoffs.lean
+'Nested.nestedCutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NestedVerification/Renewal.lean
+Checking NestedVerification/Raw.lean
+Checking NestedVerification/Order.lean
+Checking NestedVerification/ModelProof.lean
+'Nested.Params.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NestedVerification/Counts.lean
+Checking NestedVerification/Policy.lean
+Checking NestedVerification/Priors.lean
+Checking NestedVerification/Tenth.lean
+'Nested.tenth_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NestedVerification/Marks.lean
+Checking NestedVerification/Histories.lean
+Checking NestedVerification/Limit.lean
+Checking NestedVerification.lean
+'Nested.Params.competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.Params.calendarBellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.firstLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.firstFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.arrivalPosterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.prior_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.historyFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.marginalFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.calendarKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.Params.survivalSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.Params.firstWinLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nested.Params.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules passed.
