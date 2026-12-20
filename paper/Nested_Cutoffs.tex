@@ -2,8 +2,8 @@
 \usepackage[margin=1in,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
 \definecolor{ink}{HTML}{135D66}
-\hypersetup{colorlinks=true,urlcolor=ink}
-\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Research note \quad 19 December 2026}\cfoot{\thepage}
+\hypersetup{pdfauthor={Joonyoung Hyun},pdftitle={Nested optimal cutoffs for the last success  with a random number of observations},colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Revised \quad 20 December 2026}\cfoot{\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
 \newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
@@ -11,10 +11,10 @@
 \newcommand{\dd}{\,\mathrm d}
 \begin{document}
 {\LARGE\bfseries Nested optimal cutoffs for the last success\\[4pt] with a random number of observations\par}
-\textit{A proof for the log-series record problem and its negative binomial extension}
+\textbf{Joonyoung Hyun} \quad\textit{First published 19 December 2026}
 
 \sub{The decision problem}
-Given $N$, take the ordered arrival times of $N$ independent uniform points on $[0,1]$. Independently mark trial $i$ a success with probability $\theta/(\theta+i-1)$, independently across trials. We see all trials, their times and marks. We win by stopping exactly on the last success. For $\theta=1$ the marks have the law of record indicators in a random permutation, so winning means selecting the best candidate.
+Order $N$ independent uniform points on $[0,1]$. At each arrival $i$ we observe its time and a mark, successful with probability $\theta/(\theta+i-1)$. Marks are independent of each other and of the arrival process. We win by stopping exactly on the last success. For $\theta=1$ the marks have the law of record indicators in a random permutation, so winning means selecting the best candidate.
 
 Fix $\theta>0$, $0\le\nu<\theta$ and $0<q<1$. For $\nu>0$ use
 $\PP(N=n)=(1-q)^\nu(\nu)_n q^n/n!$ for $n\ge0$, where $(b)_n$ is the rising factorial. For $\nu=0$ use $\PP(N=n)=q^n/(n|\log(1-q)|)$ for $n\ge1$. A path with no success cannot win.
@@ -34,8 +34,11 @@ At a success it is strictly optimal to stop for $x<\gamma_k$ and to continue for
 \]
 Thus accepting the first success at or after $(1-\gamma_k/q)_+$ is optimal, using the current index $k$. Clipping can create ties between calendar thresholds.
 
-\sub{Scope and method}
-For $(\theta,\nu)=(1,0)$ this addresses the numerical question in [1, Section 6.3]. Table 1 there decreases in $x$ even though nearby prose says the points increase. Calendar time reverses the order. The proof compares $V_k/S_k$ across observation levels. A moment identity supplies strict ordering, and a finite approximation transfers it to the infinite system. The last page checks a printed numerical estimate independently. This is a research draft, with no claim of priority.
+\sub{Scope and formal verification}
+For $(\theta,\nu)=(1,0)$ the theorem answers the question in [1, Section 6.3]. Section 4 shows why the tenth cutoff exceeds the estimate in [1, Table 1].
+
+Lean 4.19.0 and Mathlib verify \href{https://github.com/JoonyoungHyun/nested-cutoffs-lean/blob/main/NestedVerification.lean}{\texttt{Nested.verified}} for the sequential arrival model, including optimality among history-dependent rules with integrable returns, the expansion and $\gamma_{10}>0.654$ in the record case. The formal proof uses differential comparisons where this paper uses beta moments. It works directly with arrival densities and Bernoulli marks.
+\par{\small ChatGPT and Codex assisted with the mathematics, formalization and writing. See the \href{https://github.com/JoonyoungHyun/nested-cutoffs-lean/blob/main/AI_DISCLOSURE.txt}{AI disclosure}.\par}
 \newpage
 \head{1 \quad The normalized Bellman equation}
 Bayes' rule gives the number $J$ of remaining trials the law
@@ -136,7 +139,19 @@ For $\theta=1,\nu=0,k=10$ take $x=327/500$. Here $u>1$ and $W$ before tilting ha
 \!\le\!\frac{1}{2.718(1-x)}-
  \frac{x/11+3x^2/(2\cdot66)}{1+x/11+x^2/[66(1-x)]}\!<\!0.9992.
 \]
-The numerator bound retains two positive terms of the series. The denominator uses $1/(1-z)=1+z+z^2/(1-z)$ with $z\le x$. The last comparison is rational, using $e>2.718$. Thus $\gamma_{10}>0.654$, excluding the simulated $0.653911$ in [1, Table 1]. This check requires no numerical ODE solver.
+The numerator bound retains two positive terms of the series. The denominator uses $1/(1-z)=1+z+z^2/(1-z)$ with $z\le x$. The last comparison is rational, using $e>2.718$. Thus $\gamma_{10}>0.654$, excluding the simulated $0.653911$ in [1, Table 1]. 
+\sub{A differential bound used in Lean}
+For the same parameters, set $L_k=u-x/(k+1)-5x^2/[4(k+1)(k+2)]$. The tilted mean satisfies $b_k\le k/(k+1)$ because the tilt decreases with $Y$. Since $L_{k+1}\ge L_k$ and $x'=1-x$, direct differentiation gives
+\[
+ L_k'-b_k\{1+k(L_{k+1}-L_k)\}
+ \ge \frac{(k-1)x}{2(k+1)^2(k+2)}
+ +\frac{5(4k+3)x^2}{2(k+1)^2(k+2)(k+3)}\ge0.
+\]
+Thus $M_k-L_k$ satisfies the same comparison inequality as $Z_k$ in Section 3 and starts at zero. Both functions are bounded uniformly in $k$ on compact clock intervals, so $M_k\le L_k$. At $x=327/500$, (2) now yields
+\[
+ R_{10}\le \frac{1}{2.718(1-x)}-\frac{x}{11}-\frac{5x^2}{4\cdot11\cdot12}<1.
+\]
+This is the comparison formalized in \href{https://github.com/JoonyoungHyun/nested-cutoffs-lean/blob/main/NestedVerification/Tenth.lean}{\texttt{Tenth.lean}}.
 
 \sub{References}
 \small
