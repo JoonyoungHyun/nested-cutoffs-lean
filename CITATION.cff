@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the Lean formalization. The README also gives a citation for the paper."
+type: software
+title: "Nested optimal cutoffs for the last success with a random number of observations (Lean 4 formalization)"
+authors:
+  - family-names: Hyun
+    given-names: Joonyoung
+repository-code: "https://github.com/JoonyoungHyun/nested-cutoffs-lean"
+date-released: "2026-12-19"
+license: Apache-2.0
+keywords:
+  - optimal stopping
+  - probability theory
+  - Lean 4
+  - formal verification

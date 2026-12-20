@@ -1,4 +1,6 @@
-# Nested optimal cutoffs for the last success
+# Nested optimal cutoffs for the last success with a random number of observations
+
+**Joonyoung Hyun** · December 2026 · Lean 4.19.0 · Mathlib v4.19.0
 
 For the last-success problem with a random observation count, the optimal cutoffs decrease strictly to $1-e^{-1/\theta}$ when $0\le\nu<\theta$. The proof gives the first-order correction and shows $\gamma_{10}>0.654$ in the log-series record case.
 
@@ -6,8 +8,7 @@ For the last-success problem with a random observation count, the optimal cutoff
 
 The paper presents the original argument. The Lean proof uses differential comparisons for the sequential model.
 
-Lean 4.19.0 and Mathlib v4.19.0. The supplied NestedCutoffs.lean is unchanged.
-Start with `Nested.verified` in NestedVerification.lean. It takes only the parameter
+Start with [`Nested.verified`](NestedVerification.lean). It takes only the parameter
 conditions θ > 0, ν ≥ 0 and ν < θ. Calendar assertions quantify over 0 < q < 1
 and 0 ≤ t ≤ 1. The state variable is the remaining clock
 u = −log(1 − q(1 − t)), with X(u) = 1 − exp(−u).
@@ -71,7 +72,7 @@ proved directly. No claim about historical priority is made here.
 
 ## Reproduce
 
-With elan and Git installed, from the extracted directory run
+From the repository root, with elan and Git installed, run
 
     lake update
     lake exe cache get
@@ -79,9 +80,35 @@ With elan and Git installed, from the extracted directory run
     lake env bash check.sh
 
 The last command recompiles each local module in order into a temporary
-directory and prints axiom dependencies. The supplied check.log records
+directory and prints axiom dependencies. The [compiler log](check.log) records
 the direct check.sh run using the pinned toolchain and an existing Mathlib
 cache on LEAN_PATH. No compiled project binaries are needed. Check the
 sources against SHA256SUMS with `sha256sum -c SHA256SUMS`. The original
-conditional theorems are retained for comparison. Use Nested.verified
+conditional theorems are retained for comparison. Use `Nested.verified`
 for the strengthened result.
+
+## Citation
+
+Use [CITATION.cff](CITATION.cff) for the software. For the research note, use the following BibTeX entry.
+
+```bibtex
+@misc{Hyun2026NestedCutoffs,
+  author = {Joonyoung Hyun},
+  title  = {Nested optimal cutoffs for the last success with a random number of observations},
+  year   = {2026},
+  note   = {Research note},
+  url    = {https://github.com/JoonyoungHyun/nested-cutoffs-lean/blob/main/paper/Nested_Cutoffs.pdf}
+}
+```
+
+When citing a specific proof, include the commit hash and [`Nested.verified`](NestedVerification.lean).
+
+## License
+
+Copyright © 2026 Joonyoung Hyun.
+
+The Lean proofs, scripts, and repository documentation are licensed under [Apache 2.0](LICENSE). The [paper](paper/Nested_Cutoffs.pdf) and its [LaTeX source](paper/Nested_Cutoffs.tex) are licensed under [CC BY 4.0](PAPER-LICENSE.txt). Give appropriate credit, link to the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
+
+## Related research
+
+[Even-horizon cutoffs for a Bernoulli random walk](https://github.com/JoonyoungHyun/even-horizon-lean)
