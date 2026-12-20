@@ -6,7 +6,7 @@ For the last-success problem with a random observation count, the optimal cutoff
 
 [Research paper](paper/Nested_Cutoffs.pdf) · [TeX source](paper/Nested_Cutoffs.tex) · [Formal theorem](NestedVerification.lean)
 
-The paper presents the original argument. The Lean proof uses differential comparisons for the sequential model.
+The revised paper links the main Lean theorem and the proof of the tenth-cutoff bound. Lean uses differential comparisons for the sequential model where the paper uses beta moments. See the [AI disclosure](AI_DISCLOSURE.txt).
 
 Start with [`Nested.verified`](NestedVerification.lean). It takes only the parameter
 conditions θ > 0, ν ≥ 0 and ν < θ. Calendar assertions quantify over 0 < q < 1
